@@ -6,7 +6,15 @@
 
     ```
 PREFIX=$HOME/boost
+BOOST_VERSION=1_58_0
 cd $HOME/build/boost_$BOOST_VERSION/tools/build
-sh bootstrap.sh --with-toolset=intel-linux
+sh bootstrap.sh
 ./b2 --prefix=$PREFIX install
 ```
+
+* Build and install Boost Library
+
+    ```
+cd $HOME/build/boost_$BOOST_VERSION
+echo "using mpi : $(which mpiFCCpx) ;" > user-config.jam
+env BOOST_BUILD_PATH=. $PREFIX/bin/b2 --prefix=$PREFIX --layout=tagged toolset=fccx stage
