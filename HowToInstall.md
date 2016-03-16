@@ -17,4 +17,4 @@ sh bootstrap.sh
     ```
 cd $HOME/build/boost_$BOOST_VERSION
 echo "using mpi : $(which mpiFCCpx) ;" > user-config.jam
-env BOOST_BUILD_PATH=. $PREFIX/bin/b2 --prefix=$PREFIX --layout=tagged toolset=fccx stage
+env BOOST_BUILD_PATH=. $PREFIX/bin/b2 -d+2 --prefix=$PREFIX --layout=tagged --without-atomic --without-context --without-coroutine --without-log --without-math --without-python --without-thread --without-wave toolset=fccx stage
